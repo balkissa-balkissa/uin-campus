@@ -18,3 +18,6 @@ target_include_directories(uincampus_core PUBLIC include)
 
 add_executable(uin-campus app/main.cpp)
 target_link_libraries(uin-campus PRIVATE uincampus_core)
+
+add_executable(carnet app/carnet.cpp)
+target_link_libraries(carnet PRIVATE uincampus_core)
