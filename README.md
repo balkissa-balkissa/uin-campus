@@ -6,9 +6,18 @@ Bibliothèque : src/moyenne.cpp, include/uincampus/moyenne.hpp
 ## TP3 - Statistiques d'une série de notes
 Lancer : ./build/debug/uin-campus
 
+## TP4 - Relevé et carnet
+Carnet TP4 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/carnet.cpp
+Lancer : ./build/debug/carnet
+
+## TP5 - Vues et tableau dynamique
+Programme TP5 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/main.cpp
+Tableau TP5 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/tableau.cpp
+Lancer : ./build/debug/uin-campus --version
+
 ## Versions
 - g++ 15.2.0
-- clang 21.1.8
+- clang 21.1.0
 - cmake 4.2.3
 - ninja 1.13.2
 - gdb 17.1
