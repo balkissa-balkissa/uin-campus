@@ -4,10 +4,6 @@
 Bibliothèque : src/moyenne.cpp, include/uincampus/moyenne.hpp
 
 ## TP3 - Statistiques d'une série de notes
-Programme TP3 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/main.cpp
-Calculs TP3 : https://github.com/balkissa-balkissa/uin-campus/blob/main/src/statistiques.cpp
-Règles TP3 : https://github.com/balkissa-balkissa/uin-campus/blob/main/src/regles.cpp
-Saisie TP3 : https://github.com/balkissa-balkissa/uin-campus/blob/main/src/saisie.cpp
 Lancer : ./build/debug/uin-campus
 
 ## Versions
