@@ -4,23 +4,33 @@
 
 namespace uin {
 
-// Bornes du barème et seuil de validation d'une UE.
+// Bornes pour les notes.
 inline constexpr double noteMin = 0.0;
 inline constexpr double noteMax = 20.0;
+
+// Seuil de validation d'une UE.
 inline constexpr double seuilValidation = 10.0;
 
-// Mentions attribuées selon la moyenne.
-enum class Mention { Ajourne, Passable, AssezBien, Bien, TresBien };
+// Bornes pour les coefficients.
+inline constexpr double coefficientMin = 1.0;
+inline constexpr double coefficientMax = 10.0;
 
-// Une note est valide si elle appartient à [noteMin ; noteMax].
-constexpr bool estNoteValide(double note) {
-    return note >= noteMin && note <= noteMax;
-}
+// Bornes pour le nombre d'UE.
+inline constexpr int nombreUeMin = 1;
+inline constexpr int nombreUeMax = 30;
 
-// Mention correspondant à une moyenne.
-Mention mentionPour(double moyenne);
+enum class Mention {
+    Ajourne,
+    Passable,
+    AssezBien,
+    Bien,
+    TresBien,
+};
 
-// Libellé affichable d'une mention.
-std::string_view libelle(Mention mention);
+// Mention en fonction de la moyenne.
+[[nodiscard]] Mention mentionPour(double moyenne);
+
+// Libellé français d'une mention.
+[[nodiscard]] std::string_view libelle(Mention mention);
 
 } // namespace uin

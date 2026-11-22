@@ -1,71 +1,95 @@
 #include "uincampus/saisie.hpp"
+
 #include "uincampus/regles.hpp"
 
+#include <algorithm>
+#include <charconv>
 #include <iostream>
-#include <sstream>
 
 namespace uin {
+namespace {
 
-namespace { // espace de noms anonyme : fonctions internes à ce fichier
-
-std::string lireLigne(std::string_view invite) {
-    std::cout << invite;
-    std::string ligne;
-    std::getline(std::cin, ligne);
-    return ligne;
+EntierLu lireEntierBrut(const std::string& texte)
+{
+    EntierLu resultat;
+    const auto [ptr, ec] =
+        std::from_chars(texte.data(), texte.data() + texte.size(), resultat.valeur);
+    resultat.valide = (ec == std::errc{} && ptr == texte.data() + texte.size());
+    return resultat;
 }
 
-bool estEntierStrict(const std::string& texte, int& valeur) {
-    std::istringstream flux(texte);
-    char reste{};
-    return (flux >> valeur) && !(flux >> reste);
-}
+ReelLu lireReelBrut(const std::string& texte)
+{
+    std::string copie = texte;
+    std::replace(copie.begin(), copie.end(), ',', '.');
 
-bool estReelStrict(std::string texte, double& valeur) {
-    for (char& c : texte) {
-        if (c == ',') {
-            c = '.';
-        }
-    }
-    std::istringstream flux(texte);
-    char reste{};
-    return (flux >> valeur) && !(flux >> reste);
+    ReelLu resultat;
+    const auto [ptr, ec] =
+        std::from_chars(copie.data(), copie.data() + copie.size(), resultat.valeur);
+    resultat.valide = (ec == std::errc{} && ptr == copie.data() + copie.size());
+    return resultat;
 }
 
 } // namespace
 
-std::string lireTexte(std::string_view invite) {
-    return lireLigne(invite);
+std::string lireTexte(const std::string& invite)
+{
+    while (true) {
+        std::cout << invite;
+        std::string ligne;
+        std::getline(std::cin, ligne);
+        if (!ligne.empty() &&
+            ligne.find_first_not_of(" \t\r\n") != std::string::npos) {
+            return ligne;
+        }
+        std::cout << "Saisie vide, recommence.\n";
+    }
 }
 
-int lireEntier(std::string_view invite, int min, int max) {
-    while (std::cin) {
-        const std::string ligne = lireLigne(invite);
-        int valeur{};
-        if (!estEntierStrict(ligne, valeur)) {
-            std::cout << "Saisie invalide : entrez un nombre entier.\n";
-        } else if (valeur < min || valeur > max) {
-            std::cout << "La valeur doit être comprise entre " << min << " et " << max << ".\n";
-        } else {
-            return valeur;
+int lireEntier(const std::string& invite, int minimum, int maximum)
+{
+    while (true) {
+        const std::string texte = lireTexte(invite);
+        const EntierLu lu = lireEntierBrut(texte);
+        if (!lu.valide) {
+            std::cout << "Entier invalide, recommence.\n";
+            continue;
         }
+        if (lu.valeur < minimum || lu.valeur > maximum) {
+            std::cout << "Hors intervalle [" << minimum << ", " << maximum
+                      << "], recommence.\n";
+            continue;
+        }
+        return lu.valeur;
     }
-    return min;
 }
 
-double lireNote(std::string_view invite) {
-    while (std::cin) {
-        const std::string ligne = lireLigne(invite);
-        double note{};
-        if (!estReelStrict(ligne, note)) {
-            std::cout << "Saisie invalide : entrez un nombre (ex. 12.5 ou 12,5).\n";
-        } else if (!estNoteValide(note)) {
-            std::cout << "La note doit être comprise entre " << noteMin << " et " << noteMax << ".\n";
-        } else {
-            return note;
+double lireReel(const std::string& invite, double minimum, double maximum)
+{
+    while (true) {
+        const std::string texte = lireTexte(invite);
+        const ReelLu lu = lireReelBrut(texte);
+        if (!lu.valide) {
+            std::cout << "Nombre invalide, recommence.\n";
+            continue;
         }
+        if (lu.valeur < minimum || lu.valeur > maximum) {
+            std::cout << "Hors intervalle [" << minimum << ", " << maximum
+                      << "], recommence.\n";
+            continue;
+        }
+        return lu.valeur;
     }
-    return noteMin;
+}
+
+double lireNote(const std::string& invite)
+{
+    return lireReel(invite, noteMin, noteMax);
+}
+
+double lireCoefficient(const std::string& invite)
+{
+    return lireReel(invite, coefficientMin, coefficientMax);
 }
 
 } // namespace uin

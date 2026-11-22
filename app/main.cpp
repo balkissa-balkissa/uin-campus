@@ -1,44 +1,72 @@
-#include "uincampus/statistiques.hpp"
+#include "uincampus/calculs.hpp"
+#include "uincampus/regles.hpp"
 #include "uincampus/saisie.hpp"
 
-#include <format>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
 
-int main() {
-    const std::string ue = uin::lireTexte("Nom de l'UE : ");
-    const int effectif = uin::lireEntier("Nombre d'étudiants (1-200) : ", 1, 200);
+namespace {
 
-    std::vector<double> notes{};
-    notes.reserve(static_cast<std::size_t>(effectif));
-    for (int i = 1; i <= effectif; ++i) {
-        notes.push_back(uin::lireNote(std::format("Note de l'étudiant {} (0-20) : ", i)));
+void afficherLigne(const std::string& etiquette, double valeur)
+{
+    std::cout << std::left << std::setw(25) << etiquette << " : " << std::fixed
+              << std::setprecision(2) << valeur << '\n';
+}
+
+void afficherLigne(const std::string& etiquette, int valeur)
+{
+    std::cout << std::left << std::setw(25) << etiquette << " : " << valeur << '\n';
+}
+
+void afficherLigne(const std::string& etiquette, const std::string& valeur)
+{
+    std::cout << std::left << std::setw(25) << etiquette << " : " << valeur << '\n';
+}
+
+} // namespace
+
+int main(int argc, char* argv[])
+{
+    if (argc > 1 && std::string(argv[1]) == "--version") {
+        std::cout << "uin-campus 0.4.0\n";
+        return EXIT_SUCCESS;
     }
 
-    const uincampus::Statistiques stats =
-        uincampus::calculer_statistiques(notes);
+    std::cout << "=== Relevé d'un étudiant ===\n";
+    const std::string nom = uin::lireTexte("Nom de l'étudiant : ");
+    const int nombreUe =
+        uin::lireEntier("Nombre d'UE (1 à 30) : ", uin::nombreUeMin, uin::nombreUeMax);
 
-    std::cout << "\nStatistiques - " << ue << " (" << notes.size()
-              << " étudiants)\n";
-    std::cout << std::fixed << std::setprecision(2);
-    std::cout << "Note minimale : " << stats.minimum << "\n";
-    std::cout << "Note maximale : " << stats.maximum << "\n";
-    std::cout << "Moyenne : " << stats.moyenne << "\n";
-    std::cout << "Écart-type : " << stats.ecart_type << "\n";
-    std::cout << std::fixed << std::setprecision(1);
-    std::cout << "Admis : " << stats.nb_admis << " ("
-              << stats.pourcentage_admis << " %)\n";
+    std::vector<double> notes;
+    std::vector<double> coefficients;
+    notes.reserve(static_cast<std::size_t>(nombreUe));
+    coefficients.reserve(static_cast<std::size_t>(nombreUe));
 
-    std::cout << "\nRépartition par mention\n";
-    for (std::size_t i = 0; i < uincampus::kNbMentions; ++i) {
-        const uincampus::Mention mention =
-            static_cast<uincampus::Mention>(i);
-        const int count = stats.repartition[i];
-        std::cout << uincampus::nom_mention(mention) << " "
-                  << std::string(static_cast<std::size_t>(count), '*')
-                  << " (" << count << ")\n";
+    for (int i = 0; i < nombreUe; ++i) {
+        std::cout << "\n--- UE " << (i + 1) << " ---\n";
+        const double note = uin::lireNote("Note : ");
+        const double coefficient = uin::lireCoefficient("Coefficient (1 à 10) : ");
+        notes.push_back(note);
+        coefficients.push_back(coefficient);
     }
-    return 0;
+
+    const auto [mini, maxi, moySimple, ecart] = uin::calculerStatistiques(notes);
+    const double moyPonderee = uin::moyenne(notes, coefficients);
+    const int validees = uin::compterValidees(notes);
+    const uin::Mention mention = uin::mentionPour(moyPonderee);
+
+    std::cout << "\n=== Résultat pour " << nom << " ===\n";
+    afficherLigne("Nombre d'UE", nombreUe);
+    afficherLigne("Moyenne pondérée", uin::arrondir(moyPonderee, 2));
+    afficherLigne("Moyenne simple", uin::arrondir(moySimple, 2));
+    afficherLigne("Note min", uin::arrondir(mini, 2));
+    afficherLigne("Note max", uin::arrondir(maxi, 2));
+    afficherLigne("Écart-type", uin::arrondir(ecart, 2));
+    afficherLigne("UE validées", validees);
+    afficherLigne("Mention", std::string(uin::libelle(mention)));
+
+    return EXIT_SUCCESS;
 }
