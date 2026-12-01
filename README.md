@@ -21,6 +21,12 @@ Programme TP7 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/ma
 Lancer : ./build/debug/uin-campus --version
 Lancer carte : ./build/debug/carte
 
+## TP8 - Cycle de vie et constructeurs soignes
+Cycle TP8 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/cycle.cpp
+Programme TP8 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/main.cpp
+Lancer : ./build/debug/uin-campus --version
+Lancer cycle : ./build/debug/cycle
+
 ## Versions
 - g++ 15.2.0
 - clang 21.1.0
