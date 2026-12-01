@@ -19,6 +19,10 @@ struct ReelLu {
 // Lit une ligne non vide.
 std::string lireTexte(const std::string& invite);
 
+// Lit une ligne non vide : redemande tant que la ligne est vide ou ne contient que des espaces.
+// @returns {} si la saisie est interrompue (EOF)
+std::string lireTexteNonVide(const std::string& invite);
+
 // Lit un entier entre minimum et maximum inclus.
 // Redemande tant que la saisie est invalide.
 int lireEntier(const std::string& invite, int minimum, int maximum);

@@ -15,6 +15,12 @@ Programme TP5 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/ma
 Tableau TP5 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/tableau.cpp
 Lancer : ./build/debug/uin-campus --version
 
+## TP7 - Carte de campus et classes Note, UE, Etudiant
+Carte TP7 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/carte.cpp
+Programme TP7 : https://github.com/balkissa-balkissa/uin-campus/blob/main/app/main.cpp
+Lancer : ./build/debug/uin-campus --version
+Lancer carte : ./build/debug/carte
+
 ## Versions
 - g++ 15.2.0
 - clang 21.1.0

@@ -93,3 +93,16 @@ double lireCoefficient(const std::string& invite)
 }
 
 } // namespace uin
+
+std::string uin::lireTexteNonVide(const std::string& invite) {
+  while (true) {
+    std::string ligne = uin::lireTexte(invite);
+    if (std::cin.eof()) {
+      return {};
+    }
+    if (ligne.find_first_not_of(" \t") != std::string::npos) {
+      return ligne;
+    }
+    std::cout << " Ce champ est obligatoire.\n";
+  }
+}
